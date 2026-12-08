@@ -5,22 +5,68 @@ a { color: inherit; text-decoration: none; }
 section { padding: 60px 20px; text-align: center; }
 
 /* ===== Header (Member 1) ===== */
+
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 50px;
-    background: #f8fafc;
-    border-bottom: 2px solid #dbeafe;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    padding: 18px 45px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
 }
 
 .logo {
-    font-size: 28px;
+    font-size: 27px;
     font-weight: 800;
     color: #2563eb;
     letter-spacing: 1px;
-    font-family: Arial, sans-serif;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 15px;
+    color: #44403c;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #2563eb;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-actions input {
+    padding: 10px 15px;
+    border: 1px solid #d6d3d1;
+    border-radius: 20px;
+    outline: none;
+}
+
+.header-actions input:focus {
+    border-color: #2563eb;
+}
+
+.cart-btn {
+    padding: 10px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.cart-btn:hover {
+    background: #1d4ed8;
 }
 /* TODO (Member 1): style nav links, search box and cart button */
 
