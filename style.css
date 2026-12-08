@@ -21,10 +21,14 @@ section { padding: 60px 20px; text-align: center; }
 /* TODO (Member 3): style the cart drawer (slides in from the right) */
 
 /* ===== Footer (Shared) ===== */
-.footer {
-    background: #292524;
+.footer a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #fbbf24;
+    transition: 0.3s;
+}
+
+.footer a:hover {
     color: white;
-    text-align: center;
-    padding: 25px;
-    border-top: 3px solid #c2410c;
+    text-decoration: underline;
 }
