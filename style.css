@@ -21,4 +21,9 @@ section { padding: 60px 20px; text-align: center; }
 /* TODO (Member 3): style the cart drawer (slides in from the right) */
 
 /* ===== Footer (Shared) ===== */
-.footer { background:darkkhaki; color: white; text-align: center; padding: 20px; }
+.footer {
+    background: #292524;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
