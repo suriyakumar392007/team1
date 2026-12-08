@@ -64,6 +64,19 @@ section { padding: 60px 20px; text-align: center; }
 /* TODO (Member 2): style category buttons and a grid of product cards */
 
 /* ===== Cart (Member 3) ===== */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+.cart-overlay.active {
+    display: block;
+}
+
 .cart-drawer {
     position: fixed;
     top: 0;
@@ -83,29 +96,37 @@ section { padding: 60px 20px; text-align: center; }
     right: 0;
 }
 
-.cart-drawer h2 {
-    color: #C2410C;
-    font-size: 1.7rem;
-    font-weight: 800;
-    margin-bottom: 25px;
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     border-bottom: 2px solid #ffedd5;
     padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.cart-header h2 {
+    color: #C2410C;
+    font-size: 1.5rem;
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #C2410C;
+    cursor: pointer;
 }
 
 .cart-item {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    gap: 10px;
     padding: 16px;
     margin-bottom: 15px;
     background: #fff7ed;
     border-radius: 12px;
     border: 1px solid #fed7aa;
-}
-
-.cart-item:hover {
-    transform: translateY(-3px);
-    transition: 0.3s ease;
 }
 
 .cart-item h3 {
@@ -118,13 +139,40 @@ section { padding: 60px 20px; text-align: center; }
     font-weight: 600;
 }
 
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-controls button {
+    background: #C2410C;
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.quantity-controls button:hover {
+    background: #9A3412;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 40px 10px;
+    color: #78716c;
+}
+
 .cart-total {
     margin-top: 25px;
     padding: 18px;
     background: #fff7ed;
     border-radius: 12px;
     color: #9A3412;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 800;
 }
 
@@ -134,7 +182,7 @@ section { padding: 60px 20px; text-align: center; }
     padding: 14px;
     margin-top: 20px;
     background: #C2410C;
-    color: #ffffff;
+    color: white;
     border: none;
     border-radius: 30px;
     font-size: 1rem;
@@ -147,6 +195,7 @@ section { padding: 60px 20px; text-align: center; }
     background: #9A3412;
     transform: translateY(-3px);
 }
+
 
 /* ===== Footer (Shared) ===== */
 .footer { background: #1c1917; color: #fff; text-align: center; padding: 20px; }
