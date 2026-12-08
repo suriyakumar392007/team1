@@ -16,6 +16,102 @@ let cart = [];
 // TODO: show a card for each product in #productGrid
 // TODO: "Add to cart" adds the product to `cart`
 
+
 // ===== Cart (Member 3) =====
-// TODO: open / close the cart drawer
-// TODO: list cart items with + / − buttons and show the subtotal
+
+const cartDrawer = document.getElementById("cartDrawer");
+const cartOverlay = document.getElementById("cartOverlay");
+const closeCartBtn = document.getElementById("closeCart");
+const cartItems = document.getElementById("cartItems");
+const cartSubtotal = document.getElementById("cartSubtotal");
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+// Open cart drawer
+function openCart() {
+    cartDrawer.classList.add("active");
+    cartOverlay.classList.add("active");
+    renderCart();
+}
+
+// Close cart drawer
+function closeCartDrawer() {
+    cartDrawer.classList.remove("active");
+    cartOverlay.classList.remove("active");
+}
+
+closeCartBtn.addEventListener("click", closeCartDrawer);
+cartOverlay.addEventListener("click", closeCartDrawer);
+
+// Display cart products
+function renderCart() {
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p class="empty-cart">Your cart is empty!</p>';
+
+        cartSubtotal.textContent = "0.00";
+        return;
+    }
+
+    let subtotal = 0;
+
+    cart.forEach(item => {
+
+        subtotal += item.price * item.quantity;
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+            <h3>${item.name}</h3>
+            <p>$${item.price} × ${item.quantity}</p>
+
+            <div class="quantity-controls">
+                <button onclick="changeQuantity(${item.id}, -1)">−</button>
+
+                <span>${item.quantity}</span>
+
+                <button onclick="changeQuantity(${item.id}, 1)">+</button>
+            </div>
+        `;
+
+        cartItems.appendChild(div);
+    });
+
+    cartSubtotal.textContent = subtotal.toFixed(2);
+}
+
+// Increase / decrease quantity
+function changeQuantity(id, change) {
+
+    const item = cart.find(product => product.id === id);
+
+    if (!item) return;
+
+    item.quantity += change;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== id);
+    }
+
+    renderCart();
+}
+
+// Checkout button
+checkoutBtn.addEventListener("click", () => {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Thank you for shopping with Framewell!");
+
+    cart = [];
+
+    renderCart();
+    closeCartDrawer();
+});
+
