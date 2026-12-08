@@ -1,51 +1,86 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Framewell – Photo Prints</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framewell - Photo Prints</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="header">
-    <a href="#" class="logo">Framewell.</a>
+    <!-- HEADER -->
+    <header class="header">
 
-    <nav class="nav-links">
-        <a href="#">Home</a>
-        <a href="#shop">Shop</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </nav>
+        <a href="#" class="logo">Framewell.</a>
 
-    <div class="header-actions">
-        <input type="text" id="searchBox" placeholder="Search prints...">
-        <button class="cart-btn">Cart (0)</button>
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <input
+                type="text"
+                id="searchBox"
+                placeholder="Search prints..."
+            >
+
+            <button class="cart-btn" id="cartButton">
+                🛒 Cart (0)
+            </button>
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Bring the outdoors inside.</h1>
+        <p>Photo prints that make your walls beautiful.</p>
+        <a href="#shop" class="btn">Explore Collection</a>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="shop" id="shop">
+
+        <h2>Our Best Sellers</h2>
+
+        <div class="categories">
+            <button>All</button>
+            <button>Nature</button>
+            <button>City</button>
+            <button>Abstract</button>
+        </div>
+
+        <div id="productGrid"></div>
+
+    </section>
+
+    <!-- CART SECTION -->
+    <div class="cart-drawer" id="cartDrawer">
+
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="closeCart">✕</button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-footer">
+            <h3>Subtotal: $<span id="subtotal">0</span></h3>
+            <button>Checkout</button>
+        </div>
+
     </div>
-</header>
 
-  <!-- ===== HERO (Shared: develop) ===== -->
-  <section class="hero">
-    <h1>Bring the outdoors inside.</h1>
-    <p>Photo prints for your walls.</p>
-    <a href="#shop" class="btn">Shop now</a>
-  </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Framewell. All rights reserved.</p>
+    </footer>
 
-  <!-- ===== PRODUCTS (Member 2: feature/products) ===== -->
-  <section class="shop" id="shop">
-    <h2>Best sellers</h2>
-    <!-- TODO (Member 2): category buttons + product cards (image, name, price, Add to cart) -->
-    <div id="productGrid"></div>
-  </section>
+    <script src="script.js"></script>
 
-  <!-- ===== CART (Member 3: feature/cart) ===== -->
-  <!-- TODO (Member 3): cart drawer with items, + / − buttons, subtotal and Checkout -->
-
-  <!-- ===== FOOTER (Shared: develop) ===== -->
-  <footer class="footer">
-    <p>&copy; 2026 Framewell</p>
-  </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
