@@ -1,18 +1,77 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Framewell – Photo Prints</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framewell - Photo Prints</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="#" class="logo">Framewell.</a>
+
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <input
+                type="text"
+                id="searchBox"
+                placeholder="Search prints..."
+            >
+
+            <button class="cart-btn" id="cartButton">
+                🛒 Cart (0)
+            </button>
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Bring the outdoors inside.</h1>
+        <p>Photo prints that make your walls beautiful.</p>
+        <a href="#shop" class="btn">Explore Collection</a>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="shop" id="shop">
+
+        <h2>Our Best Sellers</h2>
+
+        <div class="categories">
+            <button>All</button>
+            <button>Nature</button>
+            <button>City</button>
+            <button>Abstract</button>
+        </div>
+
+        <div id="productGrid"></div>
+
+    </section>
+
+  <!-- ===== CART (Member 3: feature/cart) ===== -->
+  <!-- TODO (Member 3): cart drawer with items, + / − buttons, subtotal and Checkout -->
 
 
   <!-- ===== FOOTER (Shared: develop) ===== -->
   <footer class="footer">
     <p>&copy; 2026 Framewell</p>
+     <a href="#shop">Explore our collection</a>
+
+    <div class="social-links">
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://facebook.com" target="_blank">Facebook</a>
+    </div>
+
   </footer>
 
   <script src="script.js"></script>
